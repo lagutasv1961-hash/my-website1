@@ -1,0 +1,254 @@
+<!-- Chosen Palette: Clean Professional (Indigo/Gray) -->
+<!-- Output Confirmation: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест з CSS Анімацій та Переходів</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Light Gray */
+        }
+        .question-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        .correct-answer {
+            background-color: #d1fae5; /* Green 100 */
+            border-color: #10b981; /* Green 500 */
+        }
+        .incorrect-answer {
+            background-color: #fee2e2; /* Red 100 */
+            border-color: #ef4444; /* Red 500 */
+        }
+        .correct-label {
+            color: #10b981; /* Green 500 */
+            font-weight: 600;
+        }
+        .incorrect-label {
+            color: #ef4444; /* Red 500 */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="bg-indigo-700 text-white p-6 shadow-lg">
+        <div class="container mx-auto max-w-4xl">
+            <h1 class="text-3xl font-bold">Тест: Анімації та Переходи в CSS</h1>
+            <p class="text-indigo-200">Перевірте свої знання про `transition`, `@keyframes` та `animation`.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto max-w-4xl p-4 md:p-8">
+        
+        <div id="quizContainer" class="space-y-8">
+            <!-- Questions will be rendered here -->
+        </div>
+
+        <button id="submitQuiz" class="w-full mt-10 px-6 py-3 bg-indigo-600 text-white font-bold text-xl rounded-lg hover:bg-indigo-700 transition duration-300 shadow-xl disabled:opacity-50" onclick="checkAnswers()">
+            Перевірити відповіді
+        </button>
+
+        <div id="results" class="mt-10 p-6 rounded-xl hidden">
+            <h2 class="text-3xl font-bold text-indigo-800 mb-4">Ваші результати:</h2>
+            <p id="scoreText" class="text-2xl font-semibold mb-6"></p>
+            <div id="feedbackContainer" class="space-y-4">
+                <!-- Detailed feedback for each question -->
+            </div>
+        </div>
+        
+    </main>
+
+    <footer class="text-center mt-12 py-4 text-gray-500 text-sm border-t border-gray-200">
+        <p>Навчальний матеріал для уроку "Анімаційні ефекти в CSS".</p>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                question: "Яка властивість є обов'язковою для створення плавного переходу (`transition`) при зміні стилів?",
+                options: [
+                    { text: "animation-name", isCorrect: false },
+                    { text: "transition-duration", isCorrect: true },
+                    { text: "@keyframes", isCorrect: false },
+                    { text: "transform: translate(0)", isCorrect: false }
+                ],
+                explanation: "Властивість `transition-duration` (або просто `transition`) визначає, скільки часу триватиме перехід. Без неї перехід буде миттєвим."
+            },
+            {
+                id: 2,
+                question: "Що використовується для визначення послідовності ключових кадрів у складній анімації?",
+                options: [
+                    { text: "transition-timing-function", isCorrect: false },
+                    { text: "@keyframes", isCorrect: true },
+                    { text: "animation-iteration-count", isCorrect: false },
+                    { text: "::after", isCorrect: false }
+                ],
+                explanation: "Правило `@keyframes` дозволяє створити іменовану анімацію та задати її стан у різних точках часу (наприклад, 0%, 50%, 100%)."
+            },
+            {
+                id: 3,
+                question: "Яка властивість контролює, скільки разів має повторитися анімація?",
+                options: [
+                    { text: "animation-count", isCorrect: false },
+                    { text: "animation-iteration-count", isCorrect: true },
+                    { text: "animation-repeat", isCorrect: false },
+                    { text: "infinite", isCorrect: false }
+                ],
+                explanation: "`animation-iteration-count` приймає числове значення (наприклад, 3) або ключове слово `infinite` для нескінченного повторення."
+            },
+            {
+                id: 4,
+                question: "Що означає ключове слово `alternate` у властивості `animation-direction`?",
+                options: [
+                    { text: "Анімація починається і закінчується в кінцевому стані.", isCorrect: false },
+                    { text: "Анімація відтворюється у зворотному напрямку.", isCorrect: false },
+                    { text: "Кожен непарний цикл відтворюється нормально, а кожен парний — у зворотному напрямку.", isCorrect: true },
+                    { text: "Анімація відтворюється лише один раз.", isCorrect: false }
+                ],
+                explanation: "Значення `alternate` змушує анімацію змінювати напрямок руху кожного циклу (1 -> 100, потім 100 -> 1)."
+            },
+            {
+                id: 5,
+                question: "Яка функція часу (`timing-function`) забезпечує повільний старт і повільне завершення переходу/анімації?",
+                options: [
+                    { text: "linear", isCorrect: false },
+                    { text: "ease-in", isCorrect: false },
+                    { text: "ease-out", isCorrect: false },
+                    { text: "ease-in-out", isCorrect: true }
+                ],
+                explanation: "`ease-in-out` — це функція, яка використовує плавне прискорення на початку (ease-in) та плавне уповільнення наприкінці (ease-out)."
+            },
+            {
+                id: 6,
+                question: "Для чого використовується властивість `animation-fill-mode: forwards`?",
+                options: [
+                    { text: "Щоб анімація повернулася до початкового стану після завершення.", isCorrect: false },
+                    { text: "Щоб анімація залишалася у своєму кінцевому стані після завершення.", isCorrect: true },
+                    { text: "Щоб заповнити фон елемента кольором анімації.", isCorrect: false },
+                    { text: "Щоб анімація не починалася, доки не спрацює подія.", isCorrect: false }
+                ],
+                explanation: "Значення `forwards` гарантує, що після закінчення анімації елемент збереже стилі, визначені в останньому ключовому кадрі (наприклад, 100%)."
+            }
+        ];
+
+        const quizContainer = document.getElementById('quizContainer');
+        const resultsDiv = document.getElementById('results');
+        const scoreText = document.getElementById('scoreText');
+        const feedbackContainer = document.getElementById('feedbackContainer');
+        const submitQuizBtn = document.getElementById('submitQuiz');
+
+        // Рендеринг питань
+        function renderQuiz() {
+            questions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-card';
+                qDiv.id = `q-${q.id}`;
+                
+                let optionsHtml = q.options.map((opt, index) => `
+                    <label class="block p-3 mt-2 cursor-pointer hover:bg-indigo-50 rounded-lg transition duration-150">
+                        <input type="radio" name="question${q.id}" value="${index}" data-correct="${opt.isCorrect}" class="mr-3 text-indigo-600 focus:ring-indigo-500">
+                        ${opt.text}
+                    </label>
+                `).join('');
+
+                qDiv.innerHTML = `
+                    <h3 class="text-xl font-bold mb-4 text-indigo-800">Питання ${q.id}:</h3>
+                    <p class="text-gray-700 font-medium mb-4">${q.question}</p>
+                    <div class="options-group">${optionsHtml}</div>
+                `;
+                quizContainer.appendChild(qDiv);
+            });
+        }
+
+        // Перевірка відповідей
+        function checkAnswers() {
+            let score = 0;
+            const totalQuestions = questions.length;
+            feedbackContainer.innerHTML = ''; // Очистити попередній фідбек
+            
+            questions.forEach(q => {
+                const selectedOption = document.querySelector(`input[name="question${q.id}"]:checked`);
+                const qCard = document.getElementById(`q-${q.id}`);
+                const optionsGroup = qCard.querySelector('.options-group');
+                
+                // Скидаємо класи, щоб можна було перевірити знову
+                qCard.classList.remove('correct-answer', 'incorrect-answer');
+                optionsGroup.querySelectorAll('label').forEach(label => {
+                    label.classList.remove('correct-label', 'incorrect-label');
+                });
+
+
+                let isCorrect = false;
+                if (selectedOption && selectedOption.dataset.correct === 'true') {
+                    score++;
+                    isCorrect = true;
+                }
+
+                // Виводимо фідбек для цього питання
+                const feedbackItem = document.createElement('div');
+                feedbackItem.className = 'p-4 rounded-lg';
+                
+                if (isCorrect) {
+                    qCard.classList.add('correct-answer');
+                    feedbackItem.classList.add('bg-green-100', 'border-green-500');
+                } else {
+                    qCard.classList.add('incorrect-answer');
+                    feedbackItem.classList.add('bg-red-100', 'border-red-500');
+                }
+
+                feedbackItem.innerHTML = `
+                    <p class="font-bold text-lg mb-2 ${isCorrect ? 'text-green-800' : 'text-red-800'}">
+                        Питання ${q.id}: ${isCorrect ? '✅ Правильно!' : '❌ Неправильно.'}
+                    </p>
+                    <p class="text-sm text-gray-700">
+                        <span class="font-bold">Пояснення:</span> ${q.explanation}
+                    </p>
+                `;
+                feedbackContainer.appendChild(feedbackItem);
+                
+                // Підсвічуємо правильну/неправильну відповідь у самому тесті
+                q.options.forEach((opt, index) => {
+                    const label = optionsGroup.querySelector(`label:nth-child(${index + 1})`);
+                    if (opt.isCorrect) {
+                        label.classList.add('correct-label');
+                    }
+                    if (selectedOption && selectedOption.value == index && !opt.isCorrect) {
+                        label.classList.add('incorrect-label');
+                    }
+                });
+            });
+
+            // Виводимо загальний результат
+            const percentage = (score / totalQuestions) * 100;
+            scoreText.innerHTML = `Ви набрали **${score}** з **${totalQuestions}** (${percentage.toFixed(0)}%)`;
+
+            if (percentage >= 80) {
+                scoreText.classList.add('text-green-600');
+            } else if (percentage >= 50) {
+                scoreText.classList.add('text-yellow-600');
+            } else {
+                scoreText.classList.add('text-red-600');
+            }
+            
+            resultsDiv.classList.remove('hidden');
+            submitQuizBtn.disabled = true; // Вимикаємо кнопку після перевірки
+            
+            // Прокрутка до результатів
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        renderQuiz();
+    </script>
+</body>
+</html>
